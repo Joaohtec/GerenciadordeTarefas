@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<!-- Define o tipo de documento como HTML5, ajudando o navegador a renderizar corretamente. -->
+<html lang="pt-br">
+  <!-- Raiz do documento; 'lang' informa o idioma principal (pt-br) para acessibilidade e SEO. -->
+  <head>
+    <!-- Cabeçalho com metadados, título e links de recursos (CSS, fontes, etc.). -->
+    <meta charset="UTF-8" />
+    <!-- Define a codificação como UTF-8 para suportar acentos e caracteres especiais. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Torna o layout responsivo em dispositivos móveis (escala inicial 1). -->
+    <title>O Programador Universal</title>
+    <!-- Título exibido na aba do navegador e usado por mecanismos de busca. -->
+    <link rel="stylesheet" href="style.css" />
+    <!-- Importa a folha de estilos; conecta este HTML ao arquivo CSS que estiliza a página. -->
+  </head>
+  <body class="container">
+    <!-- Corpo do documento; a classe 'container' é usada pelo CSS para centralizar e limitar a largura do conteúdo. -->
+    <header>
+      <!-- Cabeçalho da página; geralmente contém logo/título. -->
+      <h1>Organize-se!</h1>
+      <!-- Título principal visível; apenas texto, estilizado via CSS. -->
+    </header>
+
+    <main>
+      <!-- Conteúdo principal da página; semanticamente indica a parte central para leitores de tela e SEO. -->
+      <section>
+        <!-- Seção que agrupa o formulário e a lista de tarefas (componentes relacionados). -->
+        <h2>Cadastre sua Atividade</h2>
+        <!-- Subtítulo da seção para orientação do usuário. -->
+
+        <!-- Formulário para criar novas tarefas.
+             O 'id="task-form"' permite o JS localizar o formulário e interceptar o submit.
+             'autocomplete="off"' evita sugestões automáticas do navegador (opcional, por preferência). -->
+        <form id="task-form" autocomplete="off">
+          <!-- Campo de título da tarefa.
+               'id="title"' é usado no JS (document.getElementById) para coletar o valor na submissão.
+               'required' impede o envio sem preenchimento. -->
+          <input
+            id="title"
+            type="text"
+            placeholder="Digite uma tarefa"
+            required
+          />
+
+          <!-- Campo de descrição (multilinha) da tarefa.
+               'id="description"' também é lido pelo JS.
+               'rows="4"' define altura inicial; o CSS permite redimensionar verticalmente. -->
+          <textarea
+            id="description"
+            placeholder="Descrição da tarefa"
+            rows="4"
+          ></textarea>
+
+          <!-- Bloco apenas para posicionar o botão com CSS (linha separada e alinhado à direita). -->
+          <div class="form-actions">
+            <button type="submit">Adicionar</button>
+            <!-- Botão que dispara o submit; o JS previne o envio padrão e faz POST para a API. -->
+          </div>
+        </form>
+
+        <!-- Lista onde as tarefas serão inseridas dinamicamente pelo JS (função addTaskToUl).
+             'id="task-list"' é usado pelo JS para anexar/remover itens.
+             'aria-live="polite"' informa leitores de tela que mudanças na lista devem ser anunciadas sem interromper o usuário. -->
+        <ul id="task-list" aria-live="polite"></ul>
+      </section>
+    </main>
+
+    <footer>
+      <!-- Rodapé da página; informações institucionais, direitos autorais, etc. -->
+      <strong
+        >Fx Desrrupção Tecnológica ltda - todos os direitos reservados</strong
+      >
+      <!-- Texto do rodapé; em negrito por semântica/estilo. -->
+    </footer>
+
+    <!-- Importa o arquivo JavaScript com a lógica do app.
+         'defer' faz o script baixar em paralelo e executar após o parsing do HTML, garantindo que os elementos existam no DOM.
+         O script:
+           - adiciona listener ao form (#task-form);
+           - faz POST para http://localhost:3000/tasks (criar);
+           - faz GET para carregar tarefas e preencher <ul id="task-list">;
+           - faz PUT em /tasks/:id (concluir/desfazer) e DELETE em /tasks/:id (excluir);
+           - aplica/remover classe 'completed' nos <li> para riscar o texto (CSS).
+         OBS: o backend Express precisa estar rodando na porta 3000 e com CORS habilitado. -->
+    <script src="script.js" defer></script>
+  </body>
+</html>

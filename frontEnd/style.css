@@ -1,0 +1,174 @@
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&display=swap'); /* Importa a fonte Open Sans (pesos 400 e 600) do Google Fonts */
+
+/* ==== Configs gerais ==== */ /* Cabeçalho de seção para organização visual */
+:root { /* Início do escopo raiz para variáveis CSS (disponíveis no documento inteiro) */
+  --field-width: 520px; /* largura fixa padrão usada nos campos do formulário e na lista */
+} /* Fim do :root */
+
+body { /* Estilos base do corpo da página */
+  font-family: 'Open Sans', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; /* Pilha de fontes com fallback */
+  background-color: #edcece; /* Cor de fundo geral da página */
+  padding: 20px; /* Espaçamento interno ao redor do conteúdo da página */
+  display: flex; /* Define um contexto flex para facilitar centralização */
+  flex-direction: column; /* Organiza os filhos (ex.: .container) em coluna */
+  align-items: center; /* Alinha horizontalmente os filhos ao centro */
+} /* Fim do body */
+
+.container { /* Cartão/contêiner principal (no seu HTML, aplicado ao <body class="container">) */
+  max-width: 800px; /* Largura máxima do contêiner */
+  width: 100%; /* Ocupa toda a largura disponível até 800px */
+  margin: 0 auto; /* Centraliza horizontalmente */
+  background-color: #d0b5ff; /* Fundo lilás do contêiner */
+  padding: 20px; /* Espaçamento interno do contêiner */
+  border-radius: 8px; /* Cantos arredondados do contêiner */
+  box-shadow: 0 2px 10px rgba(3, 3, 3, 0.1); /* Sombra suave para destacar do fundo */
+} /* Fim do .container */
+
+h1 { /* Título principal da página */
+  font-size: 3em; /* Tamanho grande para destaque */
+  margin: 0 0 .5rem 0; /* Remove margem superior/lateral e adiciona margem inferior */
+} /* Fim do h1 */
+
+h2 { /* Subtítulo (seções internas) */
+  margin: .5rem 0 1rem; /* Espaçamento acima e abaixo do subtítulo */
+  font-size: 1.25rem; /* Tamanho do texto do subtítulo */
+  font-weight: 600; /* Peso de fonte seminegrito */
+} /* Fim do h2 */
+
+/* ==== Formulário ==== */ /* Cabeçalho de seção do formulário */
+form { /* Contêiner do formulário de nova tarefa */
+  display: grid; /* Usa grid para empilhar elementos (input, textarea, ações) em linhas */
+  gap: .75rem; /* Espaçamento entre as linhas do grid */
+  margin-bottom: 20px; /* Espaço abaixo do formulário em relação à lista */
+  justify-items: center; /* Centraliza horizontalmente cada “box” do formulário */
+} /* Fim do form */
+
+input#title, /* Seleciona o campo de título pelo id */
+textarea#description, /* Seleciona o campo de descrição (textarea) pelo id */
+.form-actions { /* Seleciona o contêiner dos botões do formulário */
+  width: var(--field-width); /* Define largura fixa baseada na variável global */
+  max-width: var(--field-width); /* Garante que não ultrapasse a largura fixa */
+  box-sizing: border-box; /* Inclui padding/borda dentro da largura definida */
+} /* Fim do bloco de largura dos elementos do formulário */
+
+input#title, /* Campo de título */
+textarea#description { /* Campo de descrição */
+  padding: 8px 10px; /* Espaçamento interno para conforto ao digitar */
+  border: 1px solid #eb0797; /* Borda suave combinando com o tema */
+  border-radius: 6px; /* Cantos levemente arredondados */
+  outline: none; /* Remove contorno padrão do navegador */
+  background: #d6f3dd; /* Fundo branco dentro dos campos */
+} /* Fim dos estilos comuns de input/textarea */
+
+input#title:focus, /* Estado de foco do input de título */
+textarea#description:focus { /* Estado de foco do textarea de descrição */
+  border-color: #8c82c3; /* Muda a cor da borda ao focar */
+  box-shadow: 0 0 0 3px rgba(143,126,230,.2); /* Anel de foco suave para acessibilidade/feedback */
+} /* Fim do estado de foco */
+
+textarea#description { /* Ajustes específicos para a área de descrição */
+  min-height: 120px; /* Altura inicial maior para caber mais texto */
+  resize: vertical; /* Permite redimensionar somente na vertical */
+  line-height: 1.4; /* Altura da linha para melhor legibilidade */
+} /* Fim do textarea#description */
+
+.form-actions { /* Linha que contém o botão “Adicionar” */
+  display: flex; /* Usa flex para alinhar os itens internos */
+  justify-content: flex-end; /* Alinha o botão à direita da linha */
+} /* Fim do .form-actions */
+
+.form-actions > button[type="submit"] { /* Botão principal do formulário (Adicionar) */
+  padding: 9px 14px; /* Área clicável agradável */
+  border: 0; /* Remove borda padrão */
+  border-radius: 6px; /* Cantos arredondados do botão */
+  background: #5e46d6; /* Cor de fundo roxa */
+  color: #fff; /* Texto branco no botão */
+  font-weight: 600; /* Peso da fonte para dar destaque */
+  cursor: pointer; /* Cursor de mãozinha para indicar clicável */
+} /* Fim do botão de submit */
+
+.form-actions > button[type="submit"]:hover { /* Estado hover do botão de submit */
+  filter: brightness(1.05); /* Leve aumento de brilho ao passar o mouse */
+} /* Fim do hover do botão de submit */
+
+/* ==== Lista de tarefas ==== */ /* Cabeçalho de seção da lista */
+ul { /* Elemento de lista que envolverá as tarefas (UL genérica no seu layout) */
+  width: var(--field-width); /* Mantém a mesma largura dos campos do formulário */
+  list-style: none; /* Remove marcadores padrão de lista */
+  padding: 0; /* Remove padding interno padrão da UL */
+  margin: 0; /* Remove margens padrão da UL */
+} /* Fim do ul */
+
+#task-list { /* UL específica onde os itens (li) são injetados via JS */
+  display: grid; /* Usa grid para empilhar cada tarefa com espaçamento */
+  gap: .5rem; /* Distância entre os itens da lista */
+  margin-top: .5rem; /* Espaço acima da lista em relação ao formulário */
+} /* Fim do #task-list */
+
+#task-list li { /* Cada item de tarefa (LI) */
+  background: #ffffff; /* Fundo branco para destacar cada cartão de tarefa */
+  margin: 5px 0; /* Espaço vertical entre os cartões */
+  padding: 10px; /* Espaçamento interno do cartão */
+  border-left: 5px solid #012703; /* Barra lateral verde à esquerda (destaque visual) */
+  display: flex; /* Layout horizontal: texto à esquerda, ações à direita */
+  justify-content: space-between; /* Separa o texto e os botões nas extremidades */
+  align-items: center; /* Alinha o conteúdo verticalmente ao centro */
+  border: 1px solid #9589d4; /* Borda suave combinando com o tema geral */
+  border-radius: .5rem; /* Cantos arredondados do cartão */
+  transition: background .2s ease, opacity .2s ease; /* Animações suaves para hover/atualizações */
+} /* Fim do estilo do item de lista */
+
+#task-list li:hover { /* Estado hover de cada tarefa */
+  background: #8ccfb1; /* Leve mudança de cor ao passar o mouse para indicar interatividade */
+} /* Fim do hover do item */
+
+#task-list li > span { /* Texto da tarefa dentro do LI (criado dinamicamente no JS) */
+  flex: 1; /* O texto ocupa o espaço restante disponível */
+  line-height: 1.4; /* Altura da linha para melhorar leitura em 1+ linhas */
+} /* Fim do span dentro do item */
+
+#task-list li.completed > span { /* Aparência do texto quando a tarefa está concluída */
+  text-decoration: line-through; /* Risco no texto para indicar conclusão */
+  opacity: 0.65; /* Reduz a opacidade para dar aspecto de “desligado” */
+  filter: grayscale(0.4); /* Leve dessaturação para reforçar o estado concluído */
+} /* Fim do estado .completed */
+
+/* 
+   (Opcional) Para mostrar a barra verde só quando concluída:
+   #task-list li { border-left: 5px solid transparent; }            /* Define barra transparente por padrão */
+   #task-list li.completed { border-left-color: #4caf50; }          /* Barra verde apenas quando concluído */
+*/ /* Comentário explicativo opcional sobre variação visual */
+
+#task-list li div { /* Contêiner dos botões de ação (✔️ e 🗑️) dentro do LI */
+  display: flex; /* Coloca os botões lado a lado */
+  gap: .4rem; /* Espaço horizontal entre os botões */
+} /* Fim do contêiner de botões */
+
+#task-list button { /* Estilo base para os botões de ação dentro da lista */
+  border: 0; /* Remove borda padrão do botão */
+  padding: .4rem .6rem; /* Área clicável confortável */
+  border-radius: .4rem; /* Cantos arredondados dos botões */
+  cursor: pointer; /* Cursor de mãozinha para clicável */
+  background: #c9dbb0; /* Fundo branco para combinar com o cartão */
+  box-shadow: 0 0 0 1px #443d63 inset; /* “Bordinha” interna suave para definição */
+} /* Fim do estilo base dos botões */
+
+#task-list button:hover { /* Estado hover dos botões de ação */
+  box-shadow: 0 0 0 2px #2a0cb0 inset; /* Realça a “borda” interna ao passar o mouse */
+} /* Fim do hover dos botões */
+
+#task-list button:focus-visible, /* Estado de foco visível (acessibilidade) para botões na lista */
+button[type="submit"]:focus-visible { /* E também para o botão de enviar do formulário */
+  outline: 3px solid rgba(118, 97, 225, 0.35); /* Contorno de foco bem visível */
+  outline-offset: 2px; /* Distância do contorno em relação ao elemento */
+} /* Fim do foco visível */
+
+footer { /* Rodapé da página */
+  margin-top: 1rem; /* Espaço acima do rodapé para respirar */
+  font-size: .9rem; /* Tamanho levemente menor para o texto do rodapé */
+  text-align: center; /* Centraliza o texto do rodapé */
+} /* Fim do footer */
+
+@media (max-width: 600px) { /* Consulta de mídia para telas pequenas (até 600px de largura) */
+  :root { --field-width: 100%; } /* Em mobile, campos e lista passam a ocupar 100% da largura */
+} /* Fim do @media */
